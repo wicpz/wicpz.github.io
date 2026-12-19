@@ -1,280 +1,186 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>3-Letter OG Name Sniper</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-  body { background: #0d1117; color: #c9d1d9; padding: 20px; min-height: 100vh; }
-  .container { max-width: 900px; margin: 0 auto; }
-  h1 { color: #58a6ff; text-align: center; margin-bottom: 8px; font-size: 1.5rem; }
-  .subtitle { text-align: center; color: #8b949e; margin-bottom: 20px; font-size: 0.85rem; }
-  .note { background: #161b22; border-left: 4px solid #3fb950; padding: 12px 15px; margin-bottom: 20px; border-radius: 0 8px 8px 0; font-size: 0.85rem; line-height: 1.5; }
-  .note strong { color: #3fb950; }
-  .controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; }
-  button { background: #238636; color: white; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; font-size: 0.95rem; font-weight: 600; }
-  button:hover { background: #2ea043; }
-  button:disabled { background: #484f58; cursor: not-allowed; }
-  button.stop { background: #da3633; }
-  button.stop:hover { background: #f85149; }
-  button.secondary { background: #21262d; border: 1px solid #30363d; }
-  button.secondary:hover { background: #30363d; }
-  .stats { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
-  .stat { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 12px 20px; text-align: center; min-width: 100px; }
-  .stat .number { font-size: 1.5rem; font-weight: 700; }
-  .stat .label { font-size: 0.7rem; color: #8b949e; text-transform: uppercase; letter-spacing: 1px; }
-  .stat.available .number { color: #3fb950; }
-  .stat.taken .number { color: #f85149; }
-  .stat.locked .number { color: #d29922; }
-  .stat.total .number { color: #58a6ff; }
-  .progress-bar { width: 100%; height: 16px; background: #161b22; border-radius: 8px; overflow: hidden; margin-bottom: 20px; border: 1px solid #30363d; }
-  .progress-fill { height: 100%; background: linear-gradient(90deg, #238636, #3fb950); width: 0%; transition: width 0.3s; }
-  .log { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 15px; max-height: 350px; overflow-y: auto; font-family: 'Courier New', monospace; font-size: 0.8rem; line-height: 1.5; }
-  .log-entry.available { color: #3fb950; }
-  .log-entry.taken { color: #f85149; }
-  .log-entry.locked { color: #d29922; }
-  .log-entry.info { color: #58a6ff; }
-  .log-entry.error { color: #8b949e; }
-  .name-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 15px; }
-  .name-badge { padding: 5px 10px; border-radius: 5px; font-family: 'Courier New', monospace; font-weight: 600; font-size: 0.9rem; cursor: pointer; border: 1px solid; }
-  .name-badge.locked { background: #3a2e1a; color: #d29922; border-color: #d29922; }
-  .name-badge:hover { transform: scale(1.05); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ocean Stock Monitor</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #031927, #064663);
+      color: white;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 45px 20px;
+    }
+
+    header h1 {
+      font-size: 36px;
+      color: #43d9ff;
+      margin-bottom: 10px;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(67,217,255,0.25);
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      color: #43d9ff;
+      margin-top: 0;
+    }
+
+    .stock {
+      font-size: 19px;
+      line-height: 1.8;
+      white-space: pre-line;
+    }
+
+    .button {
+      display: inline-block;
+      background: #00a9d6;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .button:hover {
+      background: #007fa8;
+    }
+
+    .note {
+      color: #b8dce8;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #8db9c9;
+    }
+  </style>
 </head>
+
 <body>
+
+<header>
+  <h1>🌊 Ocean Stock Monitor</h1>
+  <p>Blox Fruits Stock Tracker</p>
+</header>
+
 <div class="container">
-  <h1>🎯 3-Letter OG Name Sniper</h1>
-  <p class="subtitle">Checks all 17,576 3-letter names via Mojang's API</p>
 
-  <div class="note">
-    <strong>✅ Fixed:</strong> Using allorigins.win proxy with slow speed to avoid 403 blocks. 
-    <strong>HTTP 200</strong> = Taken. <strong>HTTP 204</strong> = Available or Locked. 
-    Verify on <a href="https://namemc.com" target="_blank" style="color:#58a6ff;">NameMC</a>.
+  <div class="card">
+    <h2>🍎 Current Stock</h2>
+    <div class="stock" id="stock">
+      Loading stock...
+    </div>
+    <p class="note" id="updated">Waiting for stock data...</p>
   </div>
 
-  <div class="controls">
-    <button id="startBtn" onclick="startSnipe()">🚀 Start Snipe</button>
-    <button id="stopBtn" class="stop" onclick="stopSnipe()" disabled>🛑 Stop</button>
-    <button class="secondary" onclick="downloadResults()">💾 Download Results</button>
+  <div class="card">
+    <h2>🔔 Discord Webhook Setup</h2>
+
+    <p class="note">
+      Connect your Discord channel to receive stock notifications.
+      Your webhook must be saved privately in GitHub Secrets.
+    </p>
+
+    <p><strong>Secret name:</strong> DISCORD_WEBHOOK</p>
+
+    <a class="button"
+       href="https://github.com"
+       target="_blank">
+       Open GitHub
+    </a>
+
+    <p class="note">
+      In your repository, go to:<br>
+      Settings → Secrets and variables → Actions →
+      New repository secret.
+    </p>
+
+    <p class="note">
+      Name: <strong>DISCORD_WEBHOOK</strong><br>
+      Secret: <strong>Your Discord webhook URL</strong>
+    </p>
+
+    <p class="note">
+      ⚠️ Never paste your webhook into this public website.
+    </p>
   </div>
 
-  <div class="progress-bar">
-    <div class="progress-fill" id="progressFill"></div>
+  <div class="card">
+    <h2>⚙️ Monitor Status</h2>
+    <p id="status">Waiting for stock checker...</p>
+    <p class="note">
+      Stock updates appear here when the checker has saved new data.
+    </p>
   </div>
 
-  <div class="stats">
-    <div class="stat total"><div class="number" id="totalCount">0</div><div class="label">Checked</div></div>
-    <div class="stat available"><div class="number" id="availableCount">0</div><div class="label">Available</div></div>
-    <div class="stat taken"><div class="number" id="takenCount">0</div><div class="label">Taken</div></div>
-    <div class="stat locked"><div class="number" id="lockedCount">0</div><div class="label">Locked*</div></div>
-  </div>
-
-  <div class="log" id="log">
-    <div class="log-entry info">Ready. Click "Start Snipe" to begin...</div>
-  </div>
-
-  <div class="name-list" id="nameList"></div>
 </div>
 
+<footer>
+  🌊 Ocean Stock Monitor • Blox Fruits
+</footer>
+
 <script>
-// ============================================================
-// CONFIG — FIXED FOR 403
-// ============================================================
-const CONCURRENT = 1;            // One at a time to avoid rate limits
-const DELAY_BETWEEN = 1500;       // 1.5 seconds between each name
-const PROXY = "https://api.allorigins.win/raw?url=";
-const MOJANG = "https://api.mojang.com/users/profiles/minecraft/";
+  async function loadStock() {
+    try {
+      const response = await fetch(
+        "./stock-state.json?t=" + Date.now()
+      );
 
-// ============================================================
-// STATE
-// ============================================================
-let isRunning = false;
-let totalChecked = 0;
-let availableNames = [];
-let takenNames = [];
-let lockedNames = [];
-let errorCount = 0;
-
-// ============================================================
-// GENERATE ALL 3-LETTER NAMES
-// ============================================================
-function generateAllNames() {
-  const names = [];
-  const letters = 'abcdefghijklmnopqrstuvwxyz';
-  for (let i = 0; i < 26; i++)
-    for (let j = 0; j < 26; j++)
-      for (let k = 0; k < 26; k++)
-        names.push(letters[i] + letters[j] + letters[k]);
-  return names;
-}
-
-// ============================================================
-// CHECK NAME (VIA ALLORIGINS PROXY)
-// ============================================================
-async function checkName(username) {
-  const target = MOJANG + username;
-  const url = PROXY + encodeURIComponent(target);
-
-  try {
-    const response = await fetch(url, { method: 'GET' });
-
-    if (response.status === 200) {
-      return { status: 'taken', name: username };
-    } else if (response.status === 204) {
-      return { status: 'locked', name: username };
-    } else if (response.status === 400) {
-      return { status: 'error', name: username, message: 'Invalid' };
-    } else if (response.status === 403) {
-      return { status: 'error', name: username, message: '403 - proxy blocked' };
-    } else if (response.status === 429) {
-      return { status: 'error', name: username, message: 'Rate limited' };
-    } else {
-      return { status: 'error', name: username, message: 'HTTP ' + response.status };
-    }
-  } catch (err) {
-    return { status: 'error', name: username, message: err.message };
-  }
-}
-
-// ============================================================
-// LOGGING
-// ============================================================
-function log(msg, type = 'info') {
-  const logEl = document.getElementById('log');
-  const entry = document.createElement('div');
-  entry.className = 'log-entry ' + type;
-  entry.textContent = msg;
-  logEl.appendChild(entry);
-  logEl.scrollTop = logEl.scrollHeight;
-}
-
-// ============================================================
-// UI UPDATE
-// ============================================================
-function updateStats() {
-  document.getElementById('totalCount').textContent = totalChecked;
-  document.getElementById('availableCount').textContent = availableNames.length;
-  document.getElementById('takenCount').textContent = takenNames.length;
-  document.getElementById('lockedCount').textContent = lockedNames.length;
-}
-
-function updateProgress(checked, total) {
-  document.getElementById('progressFill').style.width = ((checked / total) * 100) + '%';
-}
-
-function renderNameList() {
-  const listEl = document.getElementById('nameList');
-  listEl.innerHTML = '';
-  lockedNames.slice(0, 300).forEach(name => {
-    const badge = document.createElement('span');
-    badge.className = 'name-badge locked';
-    badge.textContent = name;
-    badge.title = 'Click to verify on NameMC';
-    badge.onclick = () => window.open('https://namemc.com/search?q=' + name, '_blank');
-    listEl.appendChild(badge);
-  });
-}
-
-// ============================================================
-// MAIN SNIPE
-// ============================================================
-async function startSnipe() {
-  if (isRunning) return;
-  isRunning = true;
-
-  document.getElementById('startBtn').disabled = true;
-  document.getElementById('stopBtn').disabled = false;
-  document.getElementById('log').innerHTML = '';
-  document.getElementById('nameList').innerHTML = '';
-  totalChecked = 0;
-  availableNames = [];
-  takenNames = [];
-  lockedNames = [];
-  errorCount = 0;
-
-  const allNames = generateAllNames();
-  const total = allNames.length;
-
-  log(`Starting snipe of ${total} names...`, 'info');
-  log(`Speed: 1 name every ${DELAY_BETWEEN}ms`, 'info');
-  log('---', 'info');
-
-  for (let i = 0; i < allNames.length; i += CONCURRENT) {
-    if (!isRunning) break;
-
-    const batch = allNames.slice(i, i + CONCURRENT);
-    const results = await Promise.all(batch.map(n => checkName(n)));
-
-    results.forEach(r => {
-      totalChecked++;
-      if (r.status === 'taken') {
-        takenNames.push(r.name);
-        log(`✗ TAKEN: ${r.name}`, 'taken');
-      } else if (r.status === 'locked') {
-        lockedNames.push(r.name);
-        log(`🔒 AVAILABLE/LOCKED: ${r.name}`, 'locked');
-      } else {
-        errorCount++;
-        if (errorCount <= 10) log(`! ERROR: ${r.name} - ${r.message}`, 'error');
-        if (errorCount === 10) log('(Suppressing more errors...)', 'error');
+      if (!response.ok) {
+        throw new Error("Stock data not available");
       }
-    });
 
-    updateStats();
-    updateProgress(totalChecked, total);
-    if (lockedNames.length > 0 && totalChecked % 10 === 0) renderNameList();
+      const data = await response.json();
 
-    if (i + CONCURRENT < allNames.length) {
-      await new Promise(r => setTimeout(r, DELAY_BETWEEN));
+      document.getElementById("stock").textContent =
+        JSON.stringify(data.stock, null, 2);
+
+      document.getElementById("updated").textContent =
+        "Last updated: " + (data.updatedAt || "Unknown");
+
+      document.getElementById("status").textContent =
+        "🟢 Stock data loaded successfully.";
+
+    } catch (error) {
+      document.getElementById("stock").textContent =
+        "Stock data is not available yet.";
+
+      document.getElementById("status").textContent =
+        "Waiting for the stock checker to run.";
     }
   }
 
-  log('---', 'info');
-  log(`DONE! Checked ${totalChecked} names.`, 'info');
-  log(`✓ Available/Locked: ${lockedNames.length}`, 'locked');
-  log(`✗ Taken: ${takenNames.length}`, 'taken');
-  log(`! Errors: ${errorCount}`, 'error');
-
-  isRunning = false;
-  document.getElementById('startBtn').disabled = false;
-  document.getElementById('stopBtn').disabled = true;
-  renderNameList();
-}
-
-function stopSnipe() {
-  isRunning = false;
-  log('Stopped by user.', 'error');
-  document.getElementById('startBtn').disabled = false;
-  document.getElementById('stopBtn').disabled = true;
-}
-
-// ============================================================
-// DOWNLOAD RESULTS
-// ============================================================
-function downloadResults() {
-  if (lockedNames.length === 0 && takenNames.length === 0) {
-    log('No results to download yet.', 'error');
-    return;
-  }
-  let content = '=== AVAILABLE/LOCKED 3-LETTER NAMES ===\n';
-  lockedNames.forEach(n => content += n + '\n');
-  content += '\n=== TAKEN 3-LETTER NAMES ===\n';
-  takenNames.forEach(n => content += n + '\n');
-
-  const blob = new Blob([content], { type: 'text/plain' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = '3letter_results.txt';
-  a.click();
-  URL.revokeObjectURL(url);
-  log('💾 Results downloaded.', 'info');
-}
-
-log('Sniper loaded with allorigins proxy.', 'info');
-log('Speed set to 1.5s per name to avoid 403.', 'info');
-log('Click "Start Snipe" to begin.', 'info');
+  loadStock();
+  setInterval(loadStock, 60000);
 </script>
+
 </body>
 </html>
